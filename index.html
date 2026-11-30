@@ -1,3 +1,18 @@
+<!--
+  피클 비서실 대시보드 원본 소스 (이미지 자리표시자 __OFFICE_IMG__ 포함)
+  최종 배포본: downloads/pickle-office-dashboard.html (PNG base64 인라인 삽입 완료)
+
+  수정 후 다시 합치는 방법:
+  python3 - <<'PY'
+  import base64, pathlib
+  b64 = base64.b64encode(open('downloads/pickle-office-map-1000.png','rb').read()).decode()
+  html = pathlib.Path('work/pickle-office/pickle-office-dashboard.source.html').read_text().replace('__OFFICE_IMG__', 'data:image/png;base64,' + b64)
+  pathlib.Path('downloads/pickle-office-dashboard.html').write_text(html)
+  PY
+
+  이미지 원본: downloads/pickle-office-hero.png (1254x1254, images 명령 생성)
+  인라인용 변환본: downloads/pickle-office-map-1000.png (1000x1000, 256색 PNG 최적화)
+-->
 <!DOCTYPE html>
 <html lang="ko">
 <head>
@@ -481,7 +496,7 @@
       </div>
     </div>
     <div class="top-right">
-      <span class="snapshot"><i></i>SNAPSHOT · 11.30</span>
+      <span class="snapshot"><i></i>SNAPSHOT · 12.01</span>
       <button class="btn" id="openBackup" type="button">💾 백업</button>
     </div>
   </header>
@@ -489,7 +504,7 @@
   <!-- ================= NAV ================= -->
   <nav class="pillnav" aria-label="파트 이동">
     <button class="pill is-active" data-view="office" type="button"><span class="live"></span>오피스</button>
-    <button class="pill" data-view="blog" type="button"><span class="pi">📣</span>블로그·제휴 <span class="cnt">5</span></button>
+    <button class="pill" data-view="blog" type="button"><span class="pi">📣</span>블로그·제휴 <span class="cnt">1</span></button>
     <button class="pill" data-view="quiz" type="button"><span class="pi">🎁</span>퀴즈·리뷰 <span class="cnt">8</span></button>
     <button class="pill" data-view="life" type="button"><span class="pi">🔔</span>일정·생활 <span class="cnt" id="navLifeCnt">16</span></button>
     <button class="pill" data-view="money" type="button"><span class="pi">📊</span>지출·루틴 <span class="cnt">12</span></button>
@@ -498,29 +513,26 @@
   <!-- ================= HERO ================= -->
   <section class="hero" id="hero">
     <div class="workspace">
-      <div class="eyebrow">Workspace</div>
-      <h2>지원 님, 오늘 챙길<br><span class="hl">4개 파트</span>가 준비돼 있어요</h2>
-      <p class="sub">지도 위 핀을 누르면 그 자리의 파트가 바로 열려요.</p>
+      <div class="eyebrow">Workspace · 2026.12.01 (화)</div>
+      <h2>지원 님, 12월 첫날<br>챙길 <span class="hl">4개 파트</span>가 준비돼 있어요</h2>
+      <p class="sub">오늘은 캘린더 일정이 비어 있어요. 지도 위 핀을 누르면 그 자리의 파트가 바로 열려요.</p>
       <div class="chips">
         <span class="chip"><i class="g"></i>가동 4파트</span>
-        <span class="chip"><i class="y"></i>오늘 14:00 홈트</span>
-        <span class="chip"><i class="r"></i>16:44 발표 재확인</span>
+        <span class="chip"><i class="y"></i>신창동 6~18°C · 강수 0%</span>
+        <span class="chip"><i class="r"></i>엔키화이트햇 청약 오늘 시작</span>
       </div>
       <div class="tl">
-        <div class="tl-cap">TODAY'S POSTS · 5</div>
+        <div class="tl-cap">TODAY'S WRITING · 2</div>
         <div class="tl-row">
-          <span class="tl-p"><i style="background:#B7A6E8"></i><b>08:48</b> 경제 브리핑</span>
-          <span class="tl-p"><i style="background:#9FCB7A"></i><b>11:53</b> 방한장갑</span>
-          <span class="tl-p"><i style="background:#F0CE72"></i><b>11:59</b> 절세 체크</span>
-          <span class="tl-p"><i style="background:#8FBDE4"></i><b>12:13</b> 삿포로 여행</span>
-          <span class="tl-p"><i style="background:#E8A184"></i><b>12:18</b> 핫팩</span>
+          <span class="tl-p"><i style="background:#B7A6E8"></i><b>07:00</b> 12월 예적금 특판 (초안)</span>
+          <span class="tl-p"><i style="background:#9FCB7A"></i><b>08:00</b> 경제 브리핑 (예정)</span>
         </div>
       </div>
       <div class="next">
         <span class="ic">🏋️</span>
         <div>
-          <div class="l">NEXT · 14:00</div>
-          <div class="t">홈트 하체·코어 체력 루틴</div>
+          <div class="l">NEXT · 12/02(수) 14:00</div>
+          <div class="t">홈트 상체·자세교정 루틴</div>
         </div>
         <span class="r">40분</span>
       </div>
@@ -529,7 +541,7 @@
         <div class="pg-bar"><i id="progFill"></i></div>
       </div>
       <div class="parts">
-        <button class="part-btn" data-view="blog" type="button"><span class="sq lav">📣</span>블로그·제휴실<span class="n">5</span></button>
+        <button class="part-btn" data-view="blog" type="button"><span class="sq lav">📣</span>블로그·제휴실<span class="n">1</span></button>
         <button class="part-btn" data-view="quiz" type="button"><span class="sq butter">🎁</span>퀴즈·리뷰실<span class="n">8</span></button>
         <button class="part-btn" data-view="life" type="button"><span class="sq mint">🔔</span>일정·생활실<span class="n">16</span></button>
         <button class="part-btn" data-view="money" type="button"><span class="sq sky">📊</span>지출·루틴실<span class="n">12</span></button>
@@ -548,7 +560,7 @@
         <button class="pin p-quiz" data-view="quiz" type="button"><span class="pi">🎁</span>퀴즈·리뷰실<span class="pd" style="background:#E2604A"></span></button>
         <button class="pin p-money" data-view="money" type="button"><span class="pi">📊</span>지출·루틴실<span class="pd" style="background:#E2604A"></span></button>
       </div>
-      <div class="map-foot"><span>비서실 안 4개 파트 · 실시간</span><span><b>11.30</b> 12:36 기준</span></div>
+      <div class="map-foot"><span>비서실 안 4개 파트 · 실시간</span><span><b>12.01</b> 07:16 기준</span></div>
     </div>
   </section>
 
@@ -573,17 +585,50 @@
         <span class="card-ico" style="background:var(--lav)">📣</span>
         <div>
           <h3>블로그·제휴실</h3>
-          <div class="sub">analytics9</div>
+          <div class="sub">analytics9 · Level 3</div>
         </div>
-        <div class="right"><span class="pillcount">오늘 5편</span></div>
+        <div class="right"><span class="pillcount">오늘 초안 1 · 발행 대기</span></div>
       </div>
       <div class="rows">
-        <div class="row" data-s="경제 브리핑 코스피 5000 증안펀드 MSCI 리밸런싱 주식 기초 08:48">
+        <div class="row" data-s="트렌드 블로그 초안 12월 예적금 특판 금리 비교 07:00 검토 대기 파킹통장">
+          <div class="row-head">
+            <span class="row-ico">📈</span>
+            <div class="row-main">
+              <div class="row-title">트렌드 초안 · 2026년 12월 예적금 특판·금리 비교</div>
+              <div class="row-meta"><span class="tag tag--warn">검토 대기</span><span>07:00 작성</span><span>본문 약 3,500자</span></div>
+            </div>
+            <div class="row-acts">
+              <button class="btn-ico btn-toggle" type="button" aria-expanded="false" aria-label="자세히"><span class="chev">⌄</span></button>
+            </div>
+          </div>
+          <div class="row-detail">
+            <span class="k">제목 후보</span> 5개 — 「2026년 12월 예적금 금리 비교｜1금융권 4.15%, 저축은행 4.32% (12/1 기준)」 등<br>
+            <span class="k">구성</span> 글감 5개 중 1개 선정 · 해시태그 15개 · 썸네일 <code>trend-thumb-2026-12-01.png</code> 생성 완료 · 출처 12건<br>
+            <span class="k">근거</span> 11/26 기준금리 3.00%→3.25% 인상, 5대 은행 예금 41조 원 유입. 금리는 뱅보드 12/1 06:30 공시 기준<br>
+            <span class="k">상태</span> <b>발행하지 않음.</b> 발행 여부와 제목 선택은 지원님 결정이에요.
+          </div>
+        </div>
+
+        <div class="row" data-s="경제 브리핑 08:00 예정 자동 임시저장">
           <div class="row-head">
             <span class="row-ico">🌏</span>
             <div class="row-main">
+              <div class="row-title">경제 브리핑 · 오늘 08:00 예정</div>
+              <div class="row-meta"><span class="tag tag--gray">예정</span><span>08:00 자동 임시저장</span></div>
+            </div>
+            <div class="row-acts">
+              <button class="btn-ico btn-toggle" type="button" aria-expanded="false" aria-label="자세히"><span class="chev">⌄</span></button>
+            </div>
+          </div>
+          <div class="row-detail">코스피 5,200선 안착 시험대(11/30 +6.21% 마감) · 오늘 11월 수출입동향 발표 · 12:00 온라인쇼핑동향. 08:00 루틴이 임시저장까지 끝내고, 발행은 지원님 확인 뒤에 해요.</div>
+        </div>
+
+        <div class="row" data-s="어제 발행 경제 브리핑 코스피 5000 증안펀드 MSCI 리밸런싱 224497755835">
+          <div class="row-head">
+            <span class="row-ico">📰</span>
+            <div class="row-main">
               <div class="row-title">코스피 5,000선 재탈환 시도 · 증안펀드 긴급점검회의</div>
-              <div class="row-meta"><span class="tag tag--lav">경제 브리핑</span><span>08:48</span><span>43문단 · 6,159자</span></div>
+              <div class="row-meta"><span class="tag tag--lav">경제 브리핑</span><span>11/30 08:48</span><span>43문단</span></div>
             </div>
             <div class="row-acts">
               <button class="btn-ico btn-toggle" type="button" aria-expanded="false" aria-label="자세히"><span class="chev">⌄</span></button>
@@ -591,37 +636,17 @@
             </div>
           </div>
           <div class="row-detail">
-            <span class="k">제목</span> 「코스피 5,000선 재탈환 시도·증안펀드 긴급점검회의·MSCI 리밸런싱 | 2026년 11월 30일 월요일 경제 브리핑」<br>
             <span class="k">설정</span> [입문] 주식 기초 · 전체공개 · 비로그인 HTTP 200<br>
             <span class="k">태그</span> #경제브리핑 #증안펀드 #MSCI리밸런싱 #코스피5000 #엔키화이트햇
           </div>
         </div>
 
-        <div class="row" data-s="일감생활 방한장갑 쇼핑커넥트 제휴 수수료 33% 11:53 겨울 기모 터치">
-          <div class="row-head">
-            <span class="row-ico">🧤</span>
-            <div class="row-main">
-              <div class="row-title">겨울 방한장갑 추천 · 일감생활 기모 터치 장갑</div>
-              <div class="row-meta"><span class="tag tag--mint">쇼핑커넥트 33%</span><span>11:53</span><span>본문 3,485자</span></div>
-            </div>
-            <div class="row-acts">
-              <button class="btn-ico btn-toggle" type="button" aria-expanded="false" aria-label="자세히"><span class="chev">⌄</span></button>
-              <a class="btn-ico linkl" href="https://blog.naver.com/analytics9/224498025171" target="_blank" rel="noopener" aria-label="글 열기">↗</a>
-            </div>
-          </div>
-          <div class="row-detail">
-            <span class="k">제목</span> 「겨울 방한장갑 추천, 기모 안감에 스마트폰 터치까지 되는 일감생활 장갑」<br>
-            <span class="k">설정</span> [입문]제휴마케팅 · 수수료 <b>33%</b> · 대가성 문구 자동 기재<br>
-            <span class="k">태그</span> #방한장갑 #겨울장갑 #기모장갑 #터치장갑 #쇼핑커넥트
-          </div>
-        </div>
-
-        <div class="row" data-s="직장인 12월 절세 체크리스트 연말정산 연금저축 900만원 11:59 절세">
+        <div class="row" data-s="12월 절세 체크리스트 연말정산 연금저축 900만원 224498034083">
           <div class="row-head">
             <span class="row-ico">🧾</span>
             <div class="row-main">
               <div class="row-title">직장인 12월 절세 체크리스트 · 연금저축 900만원</div>
-              <div class="row-meta"><span class="tag tag--butter">절세</span><span>11:59</span><span>19문단 · 3,373자</span></div>
+              <div class="row-meta"><span class="tag tag--butter">절세</span><span>11/30 11:59</span><span>19문단 · 3,373자</span></div>
             </div>
             <div class="row-acts">
               <button class="btn-ico btn-toggle" type="button" aria-expanded="false" aria-label="자세히"><span class="chev">⌄</span></button>
@@ -629,18 +654,35 @@
             </div>
           </div>
           <div class="row-detail">
-            <span class="k">제목</span> 「직장인 12월 절세 체크리스트｜연말정산 미리보기 + 연금저축 900만원」<br>
-            <span class="k">설정</span> [입문] 주식 기초 · 전체공개 · 대표 3D 썸네일<br>
-            <span class="k">태그</span> #연말정산미리보기 #연금저축900만원 #12월절세체크리스트 #직장인연말정산 #IRP세액공제
+            <span class="k">연결</span> 오늘 초안(12월 예적금 특판)이 이 글의 내부 링크로 이어져요<br>
+            <span class="k">태그</span> #연말정산미리보기 #연금저축900만원 #12월절세체크리스트 #IRP세액공제
           </div>
         </div>
 
-        <div class="row" data-s="부산출발 삿포로 4일 패키지 여행커넥트 수수료 3% 12:13 오타루 비에이">
+        <div class="row" data-s="일감생활 방한장갑 쇼핑커넥트 제휴 33% 224498025171">
+          <div class="row-head">
+            <span class="row-ico">🧤</span>
+            <div class="row-main">
+              <div class="row-title">겨울 방한장갑 추천 · 일감생활 기모 터치 장갑</div>
+              <div class="row-meta"><span class="tag tag--mint">쇼핑커넥트 33%</span><span>11/30 11:53</span><span>3,485자</span></div>
+            </div>
+            <div class="row-acts">
+              <button class="btn-ico btn-toggle" type="button" aria-expanded="false" aria-label="자세히"><span class="chev">⌄</span></button>
+              <a class="btn-ico linkl" href="https://blog.naver.com/analytics9/224498025171" target="_blank" rel="noopener" aria-label="글 열기">↗</a>
+            </div>
+          </div>
+          <div class="row-detail">
+            <span class="k">설정</span> [입문]제휴마케팅 · 수수료 <b>33%</b> · 대가성 문구 자동 기재<br>
+            <span class="k">태그</span> #방한장갑 #겨울장갑 #기모장갑 #터치장갑 #쇼핑커넥트
+          </div>
+        </div>
+
+        <div class="row" data-s="부산출발 삿포로 4일 패키지 여행커넥트 3% 224498054253">
           <div class="row-head">
             <span class="row-ico">✈️</span>
             <div class="row-main">
               <div class="row-title">부산출발 삿포로 3박 4일 패키지 총정리</div>
-              <div class="row-meta"><span class="tag tag--sky">여행커넥트 3%</span><span>12:13</span><span>본문 3,607자</span></div>
+              <div class="row-meta"><span class="tag tag--sky">여행커넥트 3%</span><span>11/30 12:13</span><span>3,607자</span></div>
             </div>
             <div class="row-acts">
               <button class="btn-ico btn-toggle" type="button" aria-expanded="false" aria-label="자세히"><span class="chev">⌄</span></button>
@@ -648,18 +690,17 @@
             </div>
           </div>
           <div class="row-detail">
-            <span class="k">제목</span> 「부산출발 삿포로 4일 패키지 총정리, 오타루부터 비에이까지 3박 4일 일정과 비용」<br>
             <span class="k">설정</span> [입문]제휴마케팅 · 수수료 <b>3%</b> · 공식 사진 2장<br>
             <span class="k">태그</span> #삿포로여행 #북해도여행 #삿포로패키지 #부산출발삿포로 #삿포로3박4일
           </div>
         </div>
 
-        <div class="row" data-s="해피데이 포켓형 핫팩 100g 30개입 쿠팡파트너스 12:18 겨울 필수템">
+        <div class="row" data-s="해피데이 포켓형 핫팩 100g 30개입 쿠팡파트너스 224498061354">
           <div class="row-head">
             <span class="row-ico">🔥</span>
             <div class="row-main">
               <div class="row-title">해피데이 포켓형 핫팩 100g 30개입</div>
-              <div class="row-meta"><span class="tag tag--peach">쿠팡파트너스</span><span>12:18</span><span>본문 3,407자</span></div>
+              <div class="row-meta"><span class="tag tag--peach">쿠팡파트너스</span><span>11/30 12:18</span><span>3,407자</span></div>
             </div>
             <div class="row-acts">
               <button class="btn-ico btn-toggle" type="button" aria-expanded="false" aria-label="자세히"><span class="chev">⌄</span></button>
@@ -667,25 +708,13 @@
             </div>
           </div>
           <div class="row-detail">
-            <span class="k">제목</span> 「겨울철 필수템! 해피데이 포켓형 핫팩 100g 30개입 스펙과 활용법 총정리」<br>
             <span class="k">설정</span> [입문]제휴마케팅 · 첫 줄 대가성 문구 · 사진 3장<br>
             <span class="k">태그</span> #핫팩 #겨울필수템 #방한용품 #해피데이핫팩 #쿠팡파트너스
           </div>
         </div>
-
-        <div class="row" data-s="임시저장 23일 투자 큐레이션 1건 보존 2025.10.23">
-          <div class="row-head">
-            <span class="row-ico">📝</span>
-            <div class="row-main">
-              <div class="row-title">임시저장 · 23일(목) 투자 큐레이션</div>
-              <div class="row-meta"><span class="tag tag--gray">임시저장 1건</span><span>2025.10.23 09:36</span></div>
-            </div>
-            <div class="row-acts"><span class="tag tag--gray" style="text-transform:none">보존</span></div>
-          </div>
-        </div>
       </div>
       <div class="row-meta" style="padding:10px 2px 6px;border-top:1px solid var(--line-2)">
-        <span class="tag tag--ok">Level 3</span><span>이웃 1,492명</span><span>·</span><span>브랜드 커넥트 신청 가능 <b style="color:#4A4F57">559건</b></span>
+        <span class="tag tag--ok">Level 3</span><span>이웃 1,492명</span><span>·</span><span>브랜드 커넥트 신청 가능 <b style="color:#4A4F57">559건</b></span><span>·</span><span>임시저장 1건 보존</span>
       </div>
     </section>
 
@@ -701,28 +730,16 @@
       </div>
 
       <div class="rows" id="checkRows">
-        <div class="row" data-s="예스24 크레마클럽 5500원 청약철회 오늘 마감 구독">
+        <div class="row" data-s="엔키화이트햇 공모주 청약 12월 1일 2일 신영증권 16500 공모주">
           <div class="row-head">
-            <label class="task"><input type="checkbox" data-key="yes24"><span class="taskbox"><svg viewBox="0 0 24 24"><path d="M4 12.5l5 5L20 6.5"/></svg></span></label>
+            <label class="task"><input type="checkbox" data-key="enki"><span class="taskbox"><svg viewBox="0 0 24 24"><path d="M4 12.5l5 5L20 6.5"/></svg></span></label>
             <div class="row-main">
-              <div class="row-title">예스24 크레마클럽 5,500원 청약철회</div>
-              <div class="row-meta"><span class="tag tag--hot">오늘 마감</span><span>12월 구독 결제분</span></div>
+              <div class="row-title">🔐 엔키화이트햇 공모주 청약</div>
+              <div class="row-meta"><span class="tag tag--hot">오늘~12/02</span><span>확정 16,500원</span><span>신영증권</span></div>
             </div>
             <div class="row-acts"><button class="btn-ico btn-toggle" type="button" aria-expanded="false" aria-label="자세히"><span class="chev">⌄</span></button></div>
           </div>
-          <div class="row-detail">5,500원 자동결제 · 청약철회 가능 기간이 오늘까지예요. 철회할지 그냥 쓸지 정하면 돼요.</div>
-        </div>
-
-        <div class="row" data-s="Microsoft Rewards 194P 오늘 마감 포인트 소멸">
-          <div class="row-head">
-            <label class="task"><input type="checkbox" data-key="rewards"><span class="taskbox"><svg viewBox="0 0 24 24"><path d="M4 12.5l5 5L20 6.5"/></svg></span></label>
-            <div class="row-main">
-              <div class="row-title">Microsoft Rewards 194P</div>
-              <div class="row-meta"><span class="tag tag--hot">오늘 마감</span><span>포인트 소멸 예정</span></div>
-            </div>
-            <div class="row-acts"><button class="btn-ico btn-toggle" type="button" aria-expanded="false" aria-label="자세히"><span class="chev">⌄</span></button></div>
-          </div>
-          <div class="row-detail">194포인트가 오늘 소멸 예정이에요. 교환할지 그냥 넘길지 확인이 필요해요.</div>
+          <div class="row-detail">기관 933.57:1 · 증거금률 50% · 환불 12/04 · <b>상장 12/11</b>. 최소 청약은 자료가 갈려요 — 10주 82,500원(다수 사이트) vs 50주 412,500원(증권신고서 청약단위). 신영증권 공고로 확인이 필요하고, 비대면 계좌는 청약 전일까지 개설이에요. <b>청약 여부는 지원님 결정.</b></div>
         </div>
 
         <div class="row" data-s="온브릭스 케이크 중복 주문 확인 크리스마스 크림집 46900">
@@ -734,7 +751,7 @@
             </div>
             <div class="row-acts"><button class="btn-ico btn-toggle" type="button" aria-expanded="false" aria-label="자세히"><span class="chev">⌄</span></button></div>
           </div>
-          <div class="row-detail">쿠팡 온브릭스 초코딸기 870g <b>46,900원</b>(12/24 도착) + 크림집 1호 <b>51,000원</b>(12/25 픽업) — 두 건이 의도된 건지 확인이 필요해요.</div>
+          <div class="row-detail">쿠팡 온브릭스 초코딸기 870g <b>46,900원</b>(12/24 도착) + 크림집 1호 <b>51,000원</b>(12/25 픽업, 예약번호 1417278805) — 11/30까지 답이 없어 그대로 열려 있어요.</div>
         </div>
 
         <div class="row" data-s="대한간호협회 보수교육 미이수 확인 간호">
@@ -746,22 +763,10 @@
             </div>
             <div class="row-acts"><button class="btn-ico btn-toggle" type="button" aria-expanded="false" aria-label="자세히"><span class="chev">⌄</span></button></div>
           </div>
-          <div class="row-detail">올해 보수교육 이수 여부가 아직 확인되지 않았어요.</div>
+          <div class="row-detail">올해 보수교육 이수 여부가 아직 확인되지 않았어요. 연말 마감 전에 한 번 봐야 해요.</div>
         </div>
 
-        <div class="row" data-s="도쿄 원정 항공 숙소 확정 12월 08 09 마운자로">
-          <div class="row-head">
-            <label class="task"><input type="checkbox" data-key="tokyo"><span class="taskbox"><svg viewBox="0 0 24 24"><path d="M4 12.5l5 5L20 6.5"/></svg></span></label>
-            <div class="row-main">
-              <div class="row-title">도쿄 원정 항공·숙소 확정</div>
-              <div class="row-meta"><span class="tag tag--warn">확정 대기</span><span>12/08~09 · 출발 8일 전</span></div>
-            </div>
-            <div class="row-acts"><button class="btn-ico btn-toggle" type="button" aria-expanded="false" aria-label="자세히"><span class="chev">⌄</span></button></div>
-          </div>
-          <div class="row-detail">12/08~09 도쿄 마운자로 원정 — 항공과 숙소가 아직 확정되지 않았어요(11/30 기준 8일 전).</div>
-        </div>
-
-        <div class="row" data-s="로폼 비밀번호 변경 계정">
+        <div class="row" data-s="로폼 비밀번호 변경 계정 보안">
           <div class="row-head">
             <label class="task"><input type="checkbox" data-key="lofom"><span class="taskbox"><svg viewBox="0 0 24 24"><path d="M4 12.5l5 5L20 6.5"/></svg></span></label>
             <div class="row-main">
@@ -784,21 +789,69 @@
           </div>
           <div class="row-detail">11pay 고객확인 미완료 — 12/18까지 마쳐야 해요.</div>
         </div>
+
+        <div class="row" data-s="깃허브 로그인 검토 메일 미읽음 보안 11월 30일">
+          <div class="row-head">
+            <label class="task"><input type="checkbox" data-key="gh-review"><span class="taskbox"><svg viewBox="0 0 24 24"><path d="M4 12.5l5 5L20 6.5"/></svg></span></label>
+            <div class="row-main">
+              <div class="row-title">GitHub 로그인 검토 메일 확인</div>
+              <div class="row-meta"><span class="tag tag--warn">미읽음</span><span>11/30 13:09</span><span>보안</span></div>
+            </div>
+            <div class="row-acts"><button class="btn-ico btn-toggle" type="button" aria-expanded="false" aria-label="자세히"><span class="chev">⌄</span></button></div>
+          </div>
+          <div class="row-detail">「위치를 인식할 수 없는 로그인」 검토 요청이 <b>아직 읽지 않은 상태</b>예요. 같은 시각 기기 인증 메일(삼성 브라우저·안드로이드, 코드 658199)은 읽음 처리됐고, 그 직후 저장소 푸시가 있었어요. 본인 로그인이 맞는지만 확인하면 돼요.</div>
+        </div>
+
+        <div class="row" data-s="리디 이용약관 개정 12월 30일 맞춤형 광고 동의 스팸함">
+          <div class="row-head">
+            <label class="task"><input type="checkbox" data-key="ridi"><span class="taskbox"><svg viewBox="0 0 24 24"><path d="M4 12.5l5 5L20 6.5"/></svg></span></label>
+            <div class="row-main">
+              <div class="row-title">리디 이용약관 개정 확인</div>
+              <div class="row-meta"><span class="tag tag--warn">12/30 시행</span><span>미응답 시 동의 간주</span></div>
+            </div>
+            <div class="row-acts"><button class="btn-ico btn-toggle" type="button" aria-expanded="false" aria-label="자세히"><span class="chev">⌄</span></button></div>
+          </div>
+          <div class="row-detail">맞춤형 추천·신간 알림 조항 신설 + 제5조의2(광고성 정보)에 <b>맞춤형 광고 동의</b> 요건이 추가돼요. 별도 의사표시가 없으면 동의로 간주되고, 안내 메일이 <b>스팸함</b>에 들어가 있어요.</div>
+        </div>
+
+        <div class="row" data-s="이정원 페이스북 친구 요청 11월 30일">
+          <div class="row-head">
+            <label class="task"><input type="checkbox" data-key="fb-jeongwon"><span class="taskbox"><svg viewBox="0 0 24 24"><path d="M4 12.5l5 5L20 6.5"/></svg></span></label>
+            <div class="row-main">
+              <div class="row-title">이정원님 Facebook 친구 요청</div>
+              <div class="row-meta"><span class="tag tag--gray">11/30 15:24</span><span>수락·거절 대기</span></div>
+            </div>
+            <div class="row-acts"><button class="btn-ico btn-toggle" type="button" aria-expanded="false" aria-label="자세히"><span class="chev">⌄</span></button></div>
+          </div>
+          <div class="row-detail">네이버 메일 SNS함으로 알림이 왔어요. 수락하거나 거절하는 건 지원님이 직접 하는 일이에요.</div>
+        </div>
       </div>
 
       <div class="routines">
         <div class="rt">오늘 &amp; 다가오는 일정</div>
         <div class="rows">
-          <div class="row" data-s="홈트 하체 코어 14:00 오늘 운동">
+          <div class="row" data-s="오늘 12월 1일 캘린더 일정 없음 비어 있음">
             <div class="row-head">
-              <label class="task"><input type="checkbox" data-key="s-homet"><span class="taskbox"><svg viewBox="0 0 24 24"><path d="M4 12.5l5 5L20 6.5"/></svg></span></label>
+              <span class="row-ico" style="background:var(--mint)">🗓️</span>
               <div class="row-main">
-                <div class="row-title">🏋️ 홈트 · 하체·코어 체력 루틴</div>
-                <div class="row-meta"><span class="tag tag--hot">오늘</span><span>14:00–14:40</span><span>스쿼트·런지·플랭크</span></div>
+                <div class="row-title">오늘(12/01) 캘린더 일정 없음</div>
+                <div class="row-meta"><span class="tag tag--ok">비어 있음</span><span>날씨 6~18°C · 강수 0%</span><span>미세먼지 보통</span></div>
               </div>
               <div class="row-acts"><button class="btn-ico btn-toggle" type="button" aria-expanded="false" aria-label="자세히"><span class="chev">⌄</span></button></div>
             </div>
-            <div class="row-detail">구글 캘린더 일정 · 스쿼트 · 런지 · 글루트브릿지 · 플랭크 40분</div>
+            <div class="row-detail">낮 18°C까지 오르고 일교차가 12°C예요. 아침 9°C라 겉옷 하나 챙기면 되고, 우산은 필요 없어요. 12/02 밤부터 비 소식(56%)이 있어요.</div>
+          </div>
+
+          <div class="row" data-s="쿠팡 도착 3건 수령 확인 오늘 새벽 7시 팬티라이너 아쿠아젤 비타민C">
+            <div class="row-head">
+              <label class="task"><input type="checkbox" data-key="s-delivery"><span class="taskbox"><svg viewBox="0 0 24 24"><path d="M4 12.5l5 5L20 6.5"/></svg></span></label>
+              <div class="row-main">
+                <div class="row-title">📦 오늘 도착 3건 수령 확인</div>
+                <div class="row-meta"><span class="tag tag--hot">오늘</span><span>합계 21,140원</span></div>
+              </div>
+              <div class="row-acts"><button class="btn-ico btn-toggle" type="button" aria-expanded="false" aria-label="자세히"><span class="chev">⌄</span></button></div>
+            </div>
+            <div class="row-detail">아쿠아젤 로션 3개 10,300원 · 비타민C 8,700원 · 팬티라이너 2,140원(새벽 7시 전 도착 보장). 마사지젤 로션 10개 16,420원은 12/02 도착이에요. 받으면 20:00 리뷰 대상이 돼요.</div>
           </div>
 
           <div class="row" data-s="오후 이벤트 유튜브 응모 16:30 오늘">
@@ -810,31 +863,7 @@
               </div>
               <div class="row-acts"><button class="btn-ico btn-toggle" type="button" aria-expanded="false" aria-label="자세히"><span class="chev">⌄</span></button></div>
             </div>
-            <div class="row-detail">정책퀴즈·유튜브 댓글 이벤트 응모 자동 루틴 (10:30 · 16:30)</div>
-          </div>
-
-          <div class="row" data-s="당첨 발표 재확인 16:44 오늘 4건">
-            <div class="row-head">
-              <label class="task"><input type="checkbox" data-key="s-check"><span class="taskbox"><svg viewBox="0 0 24 24"><path d="M4 12.5l5 5L20 6.5"/></svg></span></label>
-              <div class="row-main">
-                <div class="row-title">🎟️ 당첨 발표 재확인 (4건)</div>
-                <div class="row-meta"><span class="tag tag--hot">오늘</span><span>16:44</span></div>
-              </div>
-              <div class="row-acts"><button class="btn-ico btn-toggle" type="button" aria-expanded="false" aria-label="자세히"><span class="chev">⌄</span></button></div>
-            </div>
-            <div class="row-detail">오전 1차 확인에서 이천시시설관리공단 미당첨 · 남은 4건은 16:44 자동 재확인</div>
-          </div>
-
-          <div class="row" data-s="일본 근거리 특가 항공권 18:00 오늘 월목">
-            <div class="row-head">
-              <label class="task"><input type="checkbox" data-key="s-flight"><span class="taskbox"><svg viewBox="0 0 24 24"><path d="M4 12.5l5 5L20 6.5"/></svg></span></label>
-              <div class="row-main">
-                <div class="row-title">✈️ 일본·근거리 특가 항공권 조회</div>
-                <div class="row-meta"><span class="tag tag--hot">오늘</span><span>18:00</span><span>월·목</span></div>
-              </div>
-              <div class="row-acts"><button class="btn-ico btn-toggle" type="button" aria-expanded="false" aria-label="자세히"><span class="chev">⌄</span></button></div>
-            </div>
-            <div class="row-detail">주말 특가 항공권 서칭 루틴 (월·목 18:00)</div>
+            <div class="row-detail">정책퀴즈·유튜브 댓글 이벤트 응모 루틴 (10:30 · 16:30). 기준 맞는 건 확인 없이 응모하고 17시에 요약해요.</div>
           </div>
 
           <div class="row" data-s="쿠팡 신규 리뷰 20:00 오늘">
@@ -842,14 +871,14 @@
               <label class="task"><input type="checkbox" data-key="s-review"><span class="taskbox"><svg viewBox="0 0 24 24"><path d="M4 12.5l5 5L20 6.5"/></svg></span></label>
               <div class="row-main">
                 <div class="row-title">📦 쿠팡 신규 리뷰 작성</div>
-                <div class="row-meta"><span class="tag tag--hot">오늘</span><span>20:00</span></div>
+                <div class="row-meta"><span class="tag tag--hot">오늘</span><span>20:00</span><span>대기 0건</span></div>
               </div>
               <div class="row-acts"><button class="btn-ico btn-toggle" type="button" aria-expanded="false" aria-label="자세히"><span class="chev">⌄</span></button></div>
             </div>
-            <div class="row-detail">저녁 도착분 리뷰 등록 루틴 · 현재 작성 대기 0건</div>
+            <div class="row-detail">저녁 도착분 리뷰 등록 루틴. 오늘 도착 3건이 들어오면 그만큼 늘어나요.</div>
           </div>
 
-          <div class="row" data-s="위고비4 12월 02일">
+          <div class="row" data-s="위고비4 12월 02일 수요일">
             <div class="row-head">
               <label class="task"><input type="checkbox" data-key="s-wigovy"><span class="taskbox"><svg viewBox="0 0 24 24"><path d="M4 12.5l5 5L20 6.5"/></svg></span></label>
               <div class="row-main">
@@ -858,7 +887,19 @@
               </div>
               <div class="row-acts"><button class="btn-ico btn-toggle" type="button" aria-expanded="false" aria-label="자세히"><span class="chev">⌄</span></button></div>
             </div>
-            <div class="row-detail">같은 날 14:00 상체·자세교정 홈트도 있어요.</div>
+            <div class="row-detail">같은 날 14:00 상체·자세교정 홈트도 있어요. 12/08 도쿄 원정 전 마지막 주 주사예요.</div>
+          </div>
+
+          <div class="row" data-s="홈트 상체 자세교정 12월 02일 14:00">
+            <div class="row-head">
+              <label class="task"><input type="checkbox" data-key="s-homet"><span class="taskbox"><svg viewBox="0 0 24 24"><path d="M4 12.5l5 5L20 6.5"/></svg></span></label>
+              <div class="row-main">
+                <div class="row-title">🏋️ 홈트 · 상체·자세교정 루틴</div>
+                <div class="row-meta"><span class="tag tag--gray">12/02 (수)</span><span>14:00–14:40</span><span>푸쉬업·밴드로우·숄더프레스·버드독</span></div>
+              </div>
+              <div class="row-acts"><button class="btn-ico btn-toggle" type="button" aria-expanded="false" aria-label="자세히"><span class="chev">⌄</span></button></div>
+            </div>
+            <div class="row-detail">구글 캘린더 일정. 이번 주는 수(12/02)·금(12/04 전신 유산소·코어) 두 번이에요.</div>
           </div>
 
           <div class="row" data-s="미의원 12월 07일 11시 병원">
@@ -870,19 +911,19 @@
               </div>
               <div class="row-acts"><button class="btn-ico btn-toggle" type="button" aria-expanded="false" aria-label="자세히"><span class="chev">⌄</span></button></div>
             </div>
-            <div class="row-detail">지난 스캔에는 없던 신규 일정이에요.</div>
+            <div class="row-detail">도쿄 출발 전날이라 이동 동선을 같이 보면 좋아요.</div>
           </div>
 
-          <div class="row" data-s="도쿄 마운자로 원정 12월 08 09 여행">
+          <div class="row" data-s="도쿄 마운자로 원정 12월 08 09 여행 항공 숙소 발권">
             <div class="row-head">
               <label class="task"><input type="checkbox" data-key="s-tokyo"><span class="taskbox"><svg viewBox="0 0 24 24"><path d="M4 12.5l5 5L20 6.5"/></svg></span></label>
               <div class="row-main">
                 <div class="row-title">🗼 도쿄 마운자로 원정</div>
-                <div class="row-meta"><span class="tag tag--warn">12/08~09</span><span>확정 대기</span></div>
+                <div class="row-meta"><span class="tag tag--warn">12/08~09</span><span>출발 7일 전</span><span>발권 미완료</span></div>
               </div>
               <div class="row-acts"><button class="btn-ico btn-toggle" type="button" aria-expanded="false" aria-label="자세히"><span class="chev">⌄</span></button></div>
             </div>
-            <div class="row-detail">도쿄실크클리닉 원정 · 항공·숙소 확정이 남아 있어요.</div>
+            <div class="row-detail">도쿄실크클리닉 12/08 15:00 방문은 확정. 항공(진에어 김해↔나리타 334,800원)·숙소(벨켄 호텔 간다 145,098원)는 <b>견적만 확인</b>이고 여권 정보·승인 회신이 없어 발권이 안 됐어요. 오늘 캘린더에도 이 일정은 아직 없어요.</div>
           </div>
 
           <div class="row" data-s="크리스마스 12월 25일 홀리데이인 거미 콘서트 크림집 이헌한우 17시">
@@ -894,7 +935,7 @@
               </div>
               <div class="row-acts"><button class="btn-ico btn-toggle" type="button" aria-expanded="false" aria-label="자세히"><span class="chev">⌄</span></button></div>
             </div>
-            <div class="row-detail">홀리데이 인 광주 숙박 · 거미 콘서트 · 크림집 케이크 픽업 · 이헌한우 17:00 예약 완료</div>
+            <div class="row-detail">12:00 크림집 케이크 픽업 · 15:00 체크인 · 17:00 이헌한우(예약번호 1417476297) · 19:30 거미 콘서트. 캘린더 4건 등록 완료.</div>
           </div>
         </div>
       </div>
@@ -916,7 +957,7 @@
           <h3>퀴즈·리뷰실</h3>
           <div class="sub">쿠팡 리뷰 · 정책퀴즈</div>
         </div>
-        <div class="right"><span class="pillcount">오늘 응모 8건</span></div>
+        <div class="right"><span class="pillcount">발표 대기 8건</span></div>
       </div>
 
       <div class="stats">
@@ -926,6 +967,30 @@
       </div>
 
       <div class="rows">
+        <div class="row" data-s="국가유산진흥원 어린이 무형유산 발표회 응원 댓글 아메리카노 50명 발표 12.02 내일">
+          <div class="row-head">
+            <span class="row-ico" style="background:#EAF6D8">✅</span>
+            <div class="row-main">
+              <div class="row-title">국가유산진흥원 응원 댓글 이벤트</div>
+              <div class="row-meta"><span class="tag tag--hot">발표 내일</span><span>아메리카노 50명</span><span>12.02</span></div>
+            </div>
+            <div class="row-acts"><button class="btn-ico btn-toggle" type="button" aria-expanded="false" aria-label="자세히"><span class="chev">⌄</span></button></div>
+          </div>
+          <div class="row-detail">'어린이 무형유산 발표회' 영상 구독·시청·응원 댓글 + 구글폼 제출 완료 · 기간 2026.11.17~11.30 · <b>수요일 발표</b></div>
+        </div>
+
+        <div class="row" data-s="국가데이터처 유튜브 데이터 있어요 댓글 이벤트 네이버페이 10만원 발표 12.04">
+          <div class="row-head">
+            <span class="row-ico" style="background:#EAF6D8">✅</span>
+            <div class="row-main">
+              <div class="row-title">국가데이터처 유튜브 댓글 이벤트</div>
+              <div class="row-meta"><span class="tag tag--ok">댓글 게시 확인</span><span>네이버페이 10만원 외</span><span>발표 12.04</span></div>
+            </div>
+            <div class="row-acts"><button class="btn-ico btn-toggle" type="button" aria-expanded="false" aria-label="자세히"><span class="chev">⌄</span></button></div>
+          </div>
+          <div class="row-detail">〈데이터 있어요?〉 1~3화 시청 + 1화 소감 댓글(@analytics-d9x) · 새로고침 후 댓글 목록 노출 확인 · 기간 2026.11.11~11.30</div>
+        </div>
+
         <div class="row" data-s="북구 제43회 정책퀴즈 우리동네 주치의 발표 12.07">
           <div class="row-head">
             <span class="row-ico" style="background:#EAF6D8">✅</span>
@@ -938,16 +1003,16 @@
           <div class="row-detail">기간 2026.11.30~12.06 · 참여 완료 alert 확인 · 경품 미표기(전회차 5천원 30명) · <span class="k">bukgu.gwangju.kr</span></div>
         </div>
 
-        <div class="row" data-s="광산구 지속가능 일자리 퀴즈 1만원 200명 발표 미기재">
+        <div class="row" data-s="부산관광공사 별바다부산 스트릿 페스타 날짜 맞히기 네이버페이 1만원 30명 발표 12.11">
           <div class="row-head">
             <span class="row-ico" style="background:#EAF6D8">✅</span>
             <div class="row-main">
-              <div class="row-title">광산구 지속가능 일자리 퀴즈</div>
-              <div class="row-meta"><span class="tag tag--ok">제출 완료</span><span>1만원 · 200명</span><span>발표 미기재</span></div>
+              <div class="row-title">부산관광공사 스트릿 페스타 날짜 맞히기</div>
+              <div class="row-meta"><span class="tag tag--ok">정답 12.05</span><span>네이버페이 1만원 · 30명</span><span>발표 12.11</span></div>
             </div>
             <div class="row-acts"><button class="btn-ico btn-toggle" type="button" aria-expanded="false" aria-label="자세히"><span class="chev">⌄</span></button></div>
           </div>
-          <div class="row-detail">폼 2026.11.22~12.03 · 정답 화면 일치 확인 · 문의 광산구 지속가능일자리특구추진단 062-960-4123</div>
+          <div class="row-detail">@starry_night_busan 구독·쇼츠 좋아요 후 응답 · 구독 인증 캡처 업로드 · 기간 2026.11.19~12.04</div>
         </div>
 
         <div class="row" data-s="부천시 시정홍보 인지도 설문 메가MGC커피 30명 발표 12.11">
@@ -974,18 +1039,6 @@
           <div class="row-detail">기간 2026.11.16~12.06 · 한국출판문화산업진흥원 · '이번에 처음 이용'으로 응답</div>
         </div>
 
-        <div class="row" data-s="국가데이터처 유튜브 데이터 있어요 댓글 이벤트 네이버페이 10만원 발표 12.04">
-          <div class="row-head">
-            <span class="row-ico" style="background:#EAF6D8">✅</span>
-            <div class="row-main">
-              <div class="row-title">국가데이터처 유튜브 댓글 이벤트</div>
-              <div class="row-meta"><span class="tag tag--ok">댓글 게시 확인</span><span>네이버페이 10만원 외</span><span>발표 12.04</span></div>
-            </div>
-            <div class="row-acts"><button class="btn-ico btn-toggle" type="button" aria-expanded="false" aria-label="자세히"><span class="chev">⌄</span></button></div>
-          </div>
-          <div class="row-detail">〈데이터 있어요?〉 1~3화 시청 + 1화 소감 댓글(@analytics-d9x) · 새로고침 후 댓글 목록 노출 확인 · 기간 2026.11.11~11.30</div>
-        </div>
-
         <div class="row" data-s="쌀력고사 듣기평가 100점 네이버페이 5000원 1000명 발표 12.17">
           <div class="row-head">
             <span class="row-ico" style="background:#EAF6D8">✅</span>
@@ -998,44 +1051,20 @@
           <div class="row-detail">4문항 만점(100/100) 제출 · 기간 2026.11.23~12.14 · 개별 문자 발송</div>
         </div>
 
-        <div class="row" data-s="부산관광공사 별바다부산 스트릿 페스타 날짜 맞히기 네이버페이 1만원 30명 발표 12.11">
+        <div class="row" data-s="광산구 지속가능 일자리 퀴즈 1만원 200명 발표 미기재">
           <div class="row-head">
             <span class="row-ico" style="background:#EAF6D8">✅</span>
             <div class="row-main">
-              <div class="row-title">부산관광공사 스트릿 페스타 날짜 맞히기</div>
-              <div class="row-meta"><span class="tag tag--ok">정답 12.05</span><span>네이버페이 1만원 · 30명</span><span>발표 12.11</span></div>
+              <div class="row-title">광산구 지속가능 일자리 퀴즈</div>
+              <div class="row-meta"><span class="tag tag--ok">제출 완료</span><span>1만원 · 200명</span><span>발표 미기재</span></div>
             </div>
             <div class="row-acts"><button class="btn-ico btn-toggle" type="button" aria-expanded="false" aria-label="자세히"><span class="chev">⌄</span></button></div>
           </div>
-          <div class="row-detail">@starry_night_busan 구독·쇼츠 좋아요 후 응답 · 구독 인증 캡처 업로드 · 기간 2026.11.19~12.04</div>
-        </div>
-
-        <div class="row" data-s="국가유산진흥원 어린이 무형유산 발표회 응원 댓글 아메리카노 50명 발표 12.02">
-          <div class="row-head">
-            <span class="row-ico" style="background:#EAF6D8">✅</span>
-            <div class="row-main">
-              <div class="row-title">국가유산진흥원 응원 댓글 이벤트</div>
-              <div class="row-meta"><span class="tag tag--ok">댓글 게시 확인</span><span>아메리카노 50명</span><span>발표 12.02</span></div>
-            </div>
-            <div class="row-acts"><button class="btn-ico btn-toggle" type="button" aria-expanded="false" aria-label="자세히"><span class="chev">⌄</span></button></div>
-          </div>
-          <div class="row-detail">'어린이 무형유산 발표회' 영상 구독·시청·응원 댓글 + 구글폼 제출 · 기간 2026.11.17~11.30</div>
-        </div>
-
-        <div class="row" data-s="당첨 발표 1차 확인 이천시시설관리공단 미당첨 16:44 재확인 4건">
-          <div class="row-head">
-            <span class="row-ico" style="background:#FDECE5">🎟️</span>
-            <div class="row-main">
-              <div class="row-title">11/30 당첨 발표 1차 확인</div>
-              <div class="row-meta"><span class="tag tag--hot">미당첨</span><span>이천시시설관리공단</span><span>·</span><span class="tag tag--warn">16:44 4건 재확인 예약</span></div>
-            </div>
-            <div class="row-acts"><button class="btn-ico btn-toggle" type="button" aria-expanded="false" aria-label="자세히"><span class="chev">⌄</span></button></div>
-          </div>
-          <div class="row-detail">오전 1차 확인에서 이천시시설관리공단 미당첨. 남은 4건은 <b>16:44</b>에 자동 재확인으로 다시 확인해요.</div>
+          <div class="row-detail">폼 2026.11.22~12.03 · 정답 화면 일치 확인 · 문의 광산구 지속가능일자리특구추진단 062-960-4123</div>
         </div>
       </div>
       <div class="row-meta" style="padding:10px 2px 6px;border-top:1px solid var(--line-2)">
-        <span>브랜드 커넥트 캠페인 <b style="color:#4A4F57">559건</b> 신청 가능</span><span>·</span><span>굿스플로 · 아이쿠카 · 뷰티 체험단</span>
+        <span>11/30 10:00 확인 — 이천시시설관리공단 <b style="color:#C4633F">미당첨</b></span><span>·</span><span>브랜드 커넥트 캠페인 <b style="color:#4A4F57">559건</b></span>
       </div>
     </section>
     <!-- ---------- 지출·루틴 ---------- -->
@@ -1044,13 +1073,13 @@
         <span class="card-ico" style="background:var(--sky)">📊</span>
         <div>
           <h3>지출·루틴</h3>
-          <div class="sub">11월 결산 · 자동 루틴 12개</div>
+          <div class="sub">11월 결산 · 12월 첫 결제 · 루틴 12개</div>
         </div>
         <div class="right"><span class="pillcount">루틴 12개 가동</span></div>
       </div>
 
       <div class="money-hero">
-        <div class="lbl">NOVEMBER SPEND · 11/1~29</div>
+        <div class="lbl">NOVEMBER SPEND · 11/1~29 확인분</div>
         <div class="amt">3,542,708<small>원</small></div>
         <div class="meta"><span>249건</span><span>·</span><span>월 예산 280만 원의 <span class="over">126.5%</span></span><span class="tag tag--hot">742,708원 초과</span></div>
         <div class="bars" aria-hidden="true"><i class="b1" style="width:61.7%"></i><i class="b2" style="width:19.1%"></i><i class="b3" style="width:19.2%"></i></div>
@@ -1062,16 +1091,52 @@
       </div>
 
       <div class="rows">
-        <div class="row" data-s="오늘 아침 추가 199920 택시 타오바오 쿠팡 네이버플러스 지출">
+        <div class="row" data-s="11월 30일 12월 1일 결제 출금 185760 택시 쿠팡 종량제봉투">
           <div class="row-head">
             <span class="row-ico" style="background:#FDECE5">💳</span>
             <div class="row-main">
-              <div class="row-title">11/30 아침 추가 <b style="color:#C4633F">199,920원</b></div>
-              <div class="row-meta"><span>택시 43,400</span><span>·</span><span>타오바오 73,340</span><span>·</span><span>쿠팡 78,280</span><span>·</span><span>네이버플러스 4,900</span></div>
+              <div class="row-title">11/30~12/1 결제·출금 <b style="color:#C4633F">185,760원</b></div>
+              <div class="row-meta"><span>택시 22,800</span><span>·</span><span>쿠팡 37,560</span><span>·</span><span>종량제봉투 125,400</span></div>
             </div>
             <div class="row-acts"><button class="btn-ico btn-toggle" type="button" aria-expanded="false" aria-label="자세히"><span class="chev">⌄</span></button></div>
           </div>
-          <div class="row-detail">11/29 07:16~11/30 07:20 결제 알림 기준 · 카카오페이 116,740원(택시 5건 43,400 + TAOBAO 73,340) + 쿠팡 3건 78,280원 + 네이버플러스 4,900원</div>
+          <div class="row-detail">카카오페이 택시 10,600원(11/30 17:36) + 12,200원(12/1 00:33) · 쿠팡 4건 37,560원(쿠페이 계좌이체) · 효덕개발 종량제봉투 무통장입금 125,400원. 찹쌀떡 17,900원은 결제 2분 뒤 취소돼 페이머니로 돌아왔으니 빼고 셌어요. 11/1~29 결산(위 3,542,708원)과는 따로 잡은 금액이에요.</div>
+        </div>
+
+        <div class="row" data-s="종량제봉투 60매 125400 배송 롯데글로벌로지스 2611-6841-0042 신창동">
+          <div class="row-head">
+            <span class="row-ico" style="background:var(--butter)">🗑️</span>
+            <div class="row-main">
+              <div class="row-title">종량제봉투 60매 · 125,400원</div>
+              <div class="row-meta"><span class="tag tag--sky">배송중</span><span>75L·50L·30L 각 20매</span><span>롯데글로벌로지스</span></div>
+            </div>
+            <div class="row-acts"><button class="btn-ico btn-toggle" type="button" aria-expanded="false" aria-label="자세히"><span class="chev">⌄</span></button></div>
+          </div>
+          <div class="row-detail">주문번호 20261130-0000010 · 송장 <b>2611-6841-0042</b> · 11/30 발송, 3~7일 소요 안내 · 배송지 신창동, "부재 시 문 앞에 놓아주세요". 상품 113,400 + 배송비 12,000이에요.</div>
+        </div>
+
+        <div class="row" data-s="오늘 도착 쿠팡 3건 21140 아쿠아젤 비타민C 팬티라이너 12월 1일">
+          <div class="row-head">
+            <span class="row-ico" style="background:#EAF6D8">📦</span>
+            <div class="row-main">
+              <div class="row-title">오늘 도착 3건 · 21,140원</div>
+              <div class="row-meta"><span class="tag tag--hot">오늘</span><span>로켓배송</span><span>12/02 1건 더</span></div>
+            </div>
+            <div class="row-acts"><button class="btn-ico btn-toggle" type="button" aria-expanded="false" aria-label="자세히"><span class="chev">⌄</span></button></div>
+          </div>
+          <div class="row-detail">아쿠아젤 로션 450ml×3 10,300원 · 종근당 비타민C 1,000mg 100정 8,700원 · 쏘피 팬티라이너 40개입 2,140원(새벽 7시 전 보장). 12/02에는 마사지젤 로션 10개 16,420원(판매자배송)이 와요.</div>
+        </div>
+
+        <div class="row" data-s="쿠팡 2185760 61.7% 153건 나중결제 이월">
+          <div class="row-head">
+            <span class="row-ico" style="background:#EAF6D8">🛒</span>
+            <div class="row-main">
+              <div class="row-title">쿠팡 2,185,760원 · 61.7%</div>
+              <div class="row-meta"><span>11/1~29 153건</span><span>·</span><span>나중결제 이월 808,770원</span></div>
+            </div>
+            <div class="row-acts"><button class="btn-ico btn-toggle" type="button" aria-expanded="false" aria-label="자세히"><span class="chev">⌄</span></button></div>
+          </div>
+          <div class="row-detail">11-22 '쿠팡 0건' 다짐 이후에도 11-23~29 사이 30건 452,070원이 결제됐어요. 이월분은 12월 카드 청구로 넘어가요.</div>
         </div>
 
         <div class="row" data-s="카카오T 택시 65회 677400 교통">
@@ -1079,23 +1144,11 @@
             <span class="row-ico" style="background:var(--butter)">🚕</span>
             <div class="row-main">
               <div class="row-title">카카오T 택시 65회 · 677,400원</div>
-              <div class="row-meta"><span>11월 누적</span><span>·</span><span>하루 2.24회</span><span>·</span><span>회당 10,421원</span></div>
+              <div class="row-meta"><span>11/1~29</span><span>·</span><span>하루 2.24회</span><span>·</span><span>회당 10,421원</span></div>
             </div>
             <div class="row-acts"><button class="btn-ico btn-toggle" type="button" aria-expanded="false" aria-label="자세히"><span class="chev">⌄</span></button></div>
           </div>
-          <div class="row-detail">교통·택시 예산 450,000원의 150.5% · 이번 주 21회 216,400원(심야 6회)</div>
-        </div>
-
-        <div class="row" data-s="쿠팡 2185760 61.7% 지출">
-          <div class="row-head">
-            <span class="row-ico" style="background:#EAF6D8">🛒</span>
-            <div class="row-main">
-              <div class="row-title">쿠팡 2,185,760원 · 61.7%</div>
-              <div class="row-meta"><span>153건</span><span>·</span><span>나중결제 이월 808,770원</span></div>
-            </div>
-            <div class="row-acts"><button class="btn-ico btn-toggle" type="button" aria-expanded="false" aria-label="자세히"><span class="chev">⌄</span></button></div>
-          </div>
-          <div class="row-detail">11-22 '쿠팡 0건' 다짐 이후에도 11-23~29 사이 30건 452,070원이 결제됐어요. 이월분은 12월 카드 청구로 넘어가요.</div>
+          <div class="row-detail">교통·택시 예산 450,000원의 150.5% · 11/30~12/1에 2회 22,800원이 더 붙었어요(위 첫 행).</div>
         </div>
       </div>
 
@@ -1109,7 +1162,7 @@
           <div class="rt-item"><span class="t">09:30</span><span class="nm">광주 청약</span><span class="on"></span></div>
           <div class="rt-item"><span class="t">10:00</span><span class="nm">당첨 확인</span><span class="on"></span></div>
           <div class="rt-item"><span class="t">10:30</span><span class="nm">이벤트·유튜브 응모</span><span class="on"></span></div>
-          <div class="rt-item"><span class="t">12:30</span><span class="nm">중국어 Day 9</span><span class="on"></span></div>
+          <div class="rt-item"><span class="t">12:30</span><span class="nm">중국어 Day 10</span><span class="on"></span></div>
           <div class="rt-item"><span class="t">13:55</span><span class="nm">홈트 (월·수·금)</span><span class="on"></span></div>
           <div class="rt-item"><span class="t">16:30</span><span class="nm">이벤트·유튜브 응모</span><span class="on"></span></div>
           <div class="rt-item"><span class="t">18:00</span><span class="nm">특가 항공권 (월·목)</span><span class="on"></span></div>
@@ -1125,7 +1178,7 @@
   <div class="empty" id="emptyMsg">검색 결과가 없어요. 다른 말로 찾아볼까요?</div>
 
   <div class="foot">
-    <div class="l"><span>기준 <b>2026-11-30 12:36 KST</b></span><span>·</span><span>체크·메모는 이 브라우저에만 저장돼요</span></div>
+    <div class="l"><span>기준 <b>2026-12-01 07:16 KST</b></span><span>·</span><span>체크·메모는 이 브라우저에만 저장돼요</span></div>
     <div class="l"><span>Pickle Office</span><span>·</span><span>지원 님 전용</span></div>
   </div>
 </div>
