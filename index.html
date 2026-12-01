@@ -1,16 +1,19 @@
 <!--
-  하치와레 비서실 대시보드 원본 소스 (히어로 이미지 자리표시자 __OFFICE_IMG__ 포함)
+  하치와레 비서실 대시보드 원본 소스 (히어로 이미지 자리표시자 포함)
   최종 배포본: downloads/pickle-office-dashboard.html · work/github-pickle/repo/index.html
 
-  수정 후 다시 합치는 방법 (build.py가 이 두 곳을 한 번에 갱신):
-  python3 work/pickle-office/build.py
+  수정 후 다시 합치는 방법 (두 배포본을 한 번에 갱신):
+    python3 work/pickle-office/build.py
 
-  이미지 원본(2026-12-01 하치와레 테마):
-    히어로 downloads/pickle-office-hero.png (1254x1254, images 명령 생성)
-    인라인용 downloads/pickle-office-map-1000.png (1000x1000, 256색 PNG · MAXCOVERAGE)
-    앱 아이콘 downloads/pickle-office-icon.png (1254x1254) / 인라인용 icon-192
-  앱 아이콘(apple-touch-icon·favicon)은 data URI로 이 파일에 직접 박혀 있어
-  아침 자동 최신화가 __OFFICE_IMG__만 채워도 아이콘이 유지됩니다.
+  이미지(2026-12-01 하치와레 테마):
+    히어로 원본 downloads/pickle-office-hero.png (1254x1254, images 명령 생성)
+    인라인용   downloads/pickle-office-map-1000.png (1000x1000, 256색 PNG · MAXCOVERAGE)
+    앱 아이콘  downloads/pickle-office-icon.png / 인라인용 icon-192
+  히어로는 <img id="officeMap"> 의 src 자리표시자 한 곳에만 넣습니다.
+  자리표시자를 통째로 전역 치환하면 아래 주석의 단어까지 늘어나 파일이 세 배로 커지니,
+  build.py 처럼 src="..." 형태로 한 번만 바꾸세요.
+  앱 아이콘(apple-touch-icon·favicon)은 data URI로 이 파일에 직접 들어 있어
+  아침 자동 최신화가 히어로만 채워도 아이콘이 유지됩니다.
 --> 
 <!DOCTYPE html>
 <html lang="ko">
@@ -1177,7 +1180,7 @@
           <div class="row-detail">포인트 홈 '쉽게 받기' 캐러셀 15건(225원) + 클릭 10원 1건 등 순수 클릭·체류 항목만 진행 · 시작 잔액 0원 → 257원 · 전 건 포인트내역에서 '이벤트적립' 확인.</div>
         </div>
 
-
+        <div class="row" data-s="종량제봉투 60매 125400 배송 롯데글로벌로지스 2611-6841-0042 신창동">
           <div class="row-head">
             <span class="row-ico" style="background:var(--butter)">🗑️</span>
             <div class="row-main">
